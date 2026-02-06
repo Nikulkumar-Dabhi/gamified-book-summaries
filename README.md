@@ -4,6 +4,13 @@ A long-term personal knowledge system that stores **gamified book summaries** in
 
 ---
 
+## Links
+
+- **Website:** [https://nikulkumar-dabhi.github.io/gamified-book-summaries/](https://nikulkumar-dabhi.github.io/gamified-book-summaries/)
+- **Repository:** [https://github.com/Nikulkumar-Dabhi/gamified-book-summaries](https://github.com/Nikulkumar-Dabhi/gamified-book-summaries)
+
+---
+
 ## What This Is
 
 - **Markdown-only** storage for book summaries, key ideas, and challenges.
