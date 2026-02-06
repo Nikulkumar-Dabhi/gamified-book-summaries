@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atomic Habits — Gamified Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top bar: progress, XP, streak -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button type="button" class="icon-btn back-btn" aria-label="Back" style="display: none;"></button>
+        <div class="progress-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="xp-badge" title="XP">
+          <span class="xp-icon">✦</span>
+          <span id="xp-value">0</span>
+        </div>
+        <div class="streak-badge" title="Streak">
+          <span class="streak-icon">🔥</span>
+          <span id="streak-value">0</span>
+        </div>
+        <div class="hearts">
+          <span class="heart full">♥</span>
+          <span class="heart full">♥</span>
+          <span class="heart full">♥</span>
+          <span class="heart full">♥</span>
+          <span class="heart full">♥</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="screen-area">
+      <!-- HOME: book cover + start -->
+      <section id="screen-home" class="screen active">
+        <div class="book-cover">
+          <div class="book-cover-inner">
+            <h1>Atomic Habits</h1>
+            <p class="author">James Clear</p>
+            <p class="tagline">Tiny Changes, Remarkable Results</p>
+          </div>
+        </div>
+        <p class="home-subtitle">Learn the key ideas. Earn XP. Build your streak.</p>
+        <button type="button" class="btn btn-primary btn-large" id="btn-start">Start</button>
+        <button type="button" class="btn btn-secondary btn-large" id="btn-continue" style="display: none;">Continue</button>
+        <div class="lesson-path-preview">
+          <span id="lessons-done">0</span> / <span id="lessons-total">0</span> lessons
+        </div>
+      </section>
+
+      <!-- LESSON: tips (teach) -->
+      <section id="screen-lesson" class="screen">
+        <div class="lesson-header">
+          <h2 id="lesson-title"></h2>
+          <p class="lesson-xp">+<span id="lesson-xp">0</span> XP</p>
+        </div>
+        <div class="tips-container">
+          <div id="tips-carousel"></div>
+          <div class="tips-dots" id="tips-dots"></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-large btn-next-tip" id="btn-next-tip">Next</button>
+        <button type="button" class="btn btn-primary btn-large btn-start-exercises" id="btn-start-exercises" style="display: none;">Practice →</button>
+      </section>
+
+      <!-- EXERCISE: multiple choice -->
+      <section id="screen-exercise" class="screen">
+        <div class="exercise-progress">
+          <span id="exercise-counter">1</span> / <span id="exercise-total">1</span>
+        </div>
+        <div class="exercise-card">
+          <p class="exercise-question" id="exercise-question"></p>
+          <div class="options" id="exercise-options"></div>
+          <div class="exercise-feedback" id="exercise-feedback">
+            <p class="feedback-text"></p>
+            <button type="button" class="btn btn-primary" id="btn-next-exercise">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON COMPLETE: XP + celebration -->
+      <section id="screen-lesson-complete" class="screen">
+        <div class="celebration">
+          <div class="celebration-icon">🎉</div>
+          <h2>Lesson complete!</h2>
+          <p class="xp-earned">+<span id="xp-earned">0</span> XP</p>
+          <button type="button" class="btn btn-primary btn-large" id="btn-next-lesson">Next lesson</button>
+          <button type="button" class="btn btn-secondary" id="btn-go-home">Home</button>
+        </div>
+      </section>
+
+      <!-- ALL COMPLETE -->
+      <section id="screen-all-complete" class="screen">
+        <div class="celebration">
+          <div class="celebration-icon">🏆</div>
+          <h2>You finished Atomic Habits!</h2>
+          <p class="xp-earned">Total: <span id="total-xp-final">0</span> XP</p>
+          <button type="button" class="btn btn-primary btn-large" id="btn-restart">Review again</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="content/atomic-habits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
